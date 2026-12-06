@@ -4,6 +4,8 @@ function toggleMenu() {
     if (button && menu) { button.classList.toggle('open'); menu.classList.toggle('open'); }
 }
 const scriptURL = 'https://script.google.com/macros/s/AKfycbwFldwkBpUDF8OIRhYnaHLWpXP6IfJ_Fn_hfMnlmunqlqRmNWytjQQQcGgWaUzjxcmG/exec';
+
+// --- Lógica Formulario de Contacto ---
 const formContacto = document.getElementById('contactoForm');
 if (formContacto) {
     formContacto.addEventListener('submit', e => {
@@ -15,59 +17,72 @@ if (formContacto) {
             .catch(error => { alert('¡Error!'); btn.textContent = originalText; btn.disabled = false; });
     });
 }
+
+// --- Lógica Formulario de Reserva (Wizard) ---
 const reservaForm = document.getElementById('reservaForm');
 if (reservaForm) {
     reservaForm.addEventListener('submit', e => {
         e.preventDefault();
-        const btn = reservaForm.querySelector('button[type="submit"]');
-        const originalText = btn.textContent; btn.textContent = 'Enviando...'; btn.disabled = true;
+        const submitBtn = reservaForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Enviando...'; submitBtn.disabled = true;
         fetch(scriptURL, { method: 'POST', body: new FormData(reservaForm) })
-            .then(response => { 
-                document.getElementById('successModal').classList.add('show'); 
-                reservaForm.reset(); 
-                btn.textContent = originalText; btn.disabled = false; 
+            .then(response => {
+                document.getElementById('successModal').classList.add('show');
+                reservaForm.reset();
+                document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+                document.querySelector('.wizard-step[data-step="1"]').classList.add('active');
+                document.getElementById('progressBar').style.width = '0%';
+                submitBtn.textContent = originalText; submitBtn.disabled = false;
             })
-            .catch(error => { alert('¡Error!'); btn.textContent = originalText; btn.disabled = false; });
+            .catch(error => { alert('¡Error!'); submitBtn.textContent = originalText; submitBtn.disabled = false; });
     });
 }
 
-// Forzamos a que el calendario inicie en Diciembre de 2024 para ver los cambios de inmediato
-let fechaActual = new Date(2024, 11, 1); 
-let mesActual = 11; // 11 es Diciembre en JavaScript
-let anioActual = 2024; 
+// Configuración del Calendario (Forzado a Diciembre 2026)
+let mesActual = 11; // 11 es Diciembre
+let anioActual = 2026; 
 let diaSeleccionado = null;
 const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
-// Fechas exactas habilitadas
+// Fechas exactas habilitadas para Diciembre 2026
 const fechasDisponibles = [
-    '2024-12-08',
-    '2024-12-09',
-    '2024-12-10',
-    '2024-12-15',
-    '2024-12-16',
-    '2024-12-17'
+    '2026-12-08',
+    '2026-12-09',
+    '2026-12-10',
+    '2026-12-15',
+    '2026-12-16',
+    '2026-12-17'
 ];
 
 function renderCalendario() {
-    const grid = document.getElementById('calendarioGrid'); if (!grid) return;
+    const grid = document.getElementById('calendarioGrid'); 
+    if (!grid) return;
+    
     document.getElementById('mesActual').textContent = meses[mesActual] + ' ' + anioActual;
     grid.innerHTML = '';
     
     let primerDia = new Date(anioActual, mesActual, 1).getDay(); 
     let diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); 
     
+    // Rellenar los días vacíos antes del día 1
     for (let i = 0; i < primerDia; i++) { 
-        let empty = document.createElement('div'); empty.className = 'dia'; empty.style.visibility = 'hidden'; grid.appendChild(empty); 
+        let empty = document.createElement('div'); 
+        empty.className = 'dia'; 
+        empty.style.visibility = 'hidden'; 
+        grid.appendChild(empty); 
     }
     
     for (let dia = 1; dia <= diasEnMes; dia++) {
-        let div = document.createElement('div'); div.className = 'dia'; div.textContent = dia;
+        let div = document.createElement('div'); 
+        div.className = 'dia'; 
+        div.textContent = dia;
         
         let mesFormateado = (mesActual + 1) < 10 ? '0' + (mesActual + 1) : (mesActual + 1);
         let diaFormateado = dia < 10 ? '0' + dia : dia;
         let fechaString = anioActual + '-' + mesFormateado + '-' + diaFormateado;
         
-        // AQUI ESTA LA CORRECCION: Solo verifica si la fecha está en el array y si no es pasada
+        // Verificamos si la fecha está en nuestra lista permitida
         if (fechasDisponibles.includes(fechaString)) { 
             div.classList.add('disponible'); 
             div.onclick = function() { seleccionarDia(this, dia, fechaString); }; 
@@ -103,7 +118,11 @@ function seleccionarHorario(el, horario) {
 
 document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('calendarioGrid')) renderCalendario();
-    const steps = document.querySelectorAll('.wizard-step'); const progressBar = document.getElementById('progressBar'); let currentStep = 0;
+    
+    const steps = document.querySelectorAll('.wizard-step'); 
+    const progressBar = document.getElementById('progressBar'); 
+    let currentStep = 0;
+    
     function updateProgress() { if(!progressBar) return; let percent = ((currentStep) / (steps.length - 1)) * 100; progressBar.style.width = percent + '%'; }
     function showStep(index) { steps.forEach((step, i) => { step.classList.remove('active'); if (i === index) step.classList.add('active'); }); updateProgress(); }
     
@@ -115,6 +134,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (currentStep < steps.length - 1) { currentStep++; showStep(currentStep); }
         });
     });
+    
     document.querySelectorAll('.btn-wizard-prev').forEach(btn => { btn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; showStep(currentStep); } }); });
     document.querySelectorAll('.opcion-card').forEach(label => {
         const input = label.querySelector('input');
@@ -147,7 +167,8 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 document.addEventListener('DOMContentLoaded', function() {
-    var calendario = document.querySelector('.calendario'); var overlay = document.getElementById('focus-overlay');
+    var calendario = document.querySelector('.calendario'); 
+    var overlay = document.getElementById('focus-overlay');
     if (calendario && overlay) {
         calendario.addEventListener('click', function(e) { document.body.classList.add('focus-active'); overlay.classList.add('active'); });
         overlay.addEventListener('click', function() { document.body.classList.remove('focus-active'); overlay.classList.remove('active'); });
@@ -156,3 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+function closeModal() {
+    document.getElementById('successModal').classList.remove('show');
+}
