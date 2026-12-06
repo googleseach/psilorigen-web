@@ -15,9 +15,6 @@ if (formContacto) {
             .catch(error => { alert('¡Error!'); btn.textContent = originalText; btn.disabled = false; });
     });
 }
-let fechaActual = new Date(); let mesActual = fechaActual.getMonth(); let anioActual = fechaActual.getFullYear(); let diaSeleccionado = null;
-const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-
 // 🔥 FECHAS DISPONIBLES
 const fechasDisponibles = [
     '2024-12-08',
@@ -27,16 +24,44 @@ const fechasDisponibles = [
     '2024-12-16',
     '2024-12-17'
 ];
+
 function renderCalendario() {
-    const grid = document.getElementById('calendarioGrid'); if (!grid) return;
+    const grid = document.getElementById('calendarioGrid'); 
+    if (!grid) return;
+    
     document.getElementById('mesActual').textContent = meses[mesActual] + ' ' + anioActual;
     grid.innerHTML = '';
-    let primerDia = new Date(anioActual, mesActual, 1).getDay(); let diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); let hoy = new Date(); hoy.setHours(0,0,0,0);
-    for (let i = 0; i < primerDia; i++) { let empty = document.createElement('div'); empty.className = 'dia'; empty.style.visibility = 'hidden'; grid.appendChild(empty); }
+    
+    let primerDia = new Date(anioActual, mesActual, 1).getDay(); 
+    let diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); 
+    let hoy = new Date(); 
+    hoy.setHours(0,0,0,0);
+
+    for (let i = 0; i < primerDia; i++) { 
+        let empty = document.createElement('div'); 
+        empty.className = 'dia'; 
+        empty.style.visibility = 'hidden'; 
+        grid.appendChild(empty); 
+    }
+
     for (let dia = 1; dia <= diasEnMes; dia++) {
-        let div = document.createElement('div'); div.className = 'dia'; div.textContent = dia;
-        let fechaObjeto = new Date(anioActual, mesActual, dia); let diaSemana = fechaObjeto.getDay();
-        if (fechaObjeto >= hoy && fechasDisponibles.includes(fechaString)) { div.classList.add('disponible'); div.onclick = function() { seleccionarDia(this, dia); }; } else { div.classList.add('ocupado'); }
+        let div = document.createElement('div'); 
+        div.className = 'dia'; 
+        div.textContent = dia;
+        
+        let mesFormateado = (mesActual + 1) < 10 ? '0' + (mesActual + 1) : (mesActual + 1);
+        let diaFormateado = dia < 10 ? '0' + dia : dia;
+        let fechaString = anioActual + '-' + mesFormateado + '-' + diaFormateado;
+        
+        let fechaObjeto = new Date(anioActual, mesActual, dia); 
+
+        // AQUI ESTA LA MAGIA: Solo es disponible si la fecha exacta está en la lista
+        if (fechaObjeto >= hoy && fechasDisponibles.includes(fechaString)) { 
+            div.classList.add('disponible'); 
+            div.onclick = function() { seleccionarDia(this, dia, fechaString); }; 
+        } else { 
+            div.classList.add('ocupado'); 
+        }
         grid.appendChild(div);
     }
 }
