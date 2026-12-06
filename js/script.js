@@ -16,6 +16,12 @@ if (formContacto) {
     });
 }
 // 🔥 FECHAS DISPONIBLES
+let fechaActual = new Date(); 
+let mesActual = fechaActual.getMonth(); 
+let anioActual = fechaActual.getFullYear(); 
+let diaSeleccionado = null;
+
+// 🔥 FECHAS DISPONIBLES
 const fechasDisponibles = [
     '2024-12-08',
     '2024-12-09',
@@ -55,7 +61,7 @@ function renderCalendario() {
         
         let fechaObjeto = new Date(anioActual, mesActual, dia); 
 
-        // AQUI ESTA LA MAGIA: Solo es disponible si la fecha exacta está en la lista
+        // Solo es disponible si la fecha exacta está en la lista
         if (fechaObjeto >= hoy && fechasDisponibles.includes(fechaString)) { 
             div.classList.add('disponible'); 
             div.onclick = function() { seleccionarDia(this, dia, fechaString); }; 
