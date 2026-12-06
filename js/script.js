@@ -36,7 +36,7 @@ function renderCalendario() {
     for (let dia = 1; dia <= diasEnMes; dia++) {
         let div = document.createElement('div'); div.className = 'dia'; div.textContent = dia;
         let fechaObjeto = new Date(anioActual, mesActual, dia); let diaSemana = fechaObjeto.getDay();
-        if (diaSemana >= 1 && diaSemana <= 5 && fechaObjeto >= hoy) { div.classList.add('disponible'); div.onclick = function() { seleccionarDia(this, dia); }; } else { div.classList.add('ocupado'); }
+        if (fechaObjeto >= hoy && fechasDisponibles.includes(fechaString)) { div.classList.add('disponible'); div.onclick = function() { seleccionarDia(this, dia); }; } else { div.classList.add('ocupado'); }
         grid.appendChild(div);
     }
 }
