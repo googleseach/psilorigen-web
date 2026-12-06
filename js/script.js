@@ -1,4 +1,4 @@
-﻿function toggleMenu() {
+function toggleMenu() {
     var button = document.querySelector('.menu-toggle');
     var menu = document.getElementById('menuNav');
     if (button && menu) { button.classList.toggle('open'); menu.classList.toggle('open'); }
@@ -17,6 +17,16 @@ if (formContacto) {
 }
 let fechaActual = new Date(); let mesActual = fechaActual.getMonth(); let anioActual = fechaActual.getFullYear(); let diaSeleccionado = null;
 const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+// 🔥 FECHAS DISPONIBLES
+const fechasDisponibles = [
+    '2024-12-08',
+    '2024-12-09',
+    '2024-12-10',
+    '2024-12-15',
+    '2024-12-16',
+    '2024-12-17'
+];
 function renderCalendario() {
     const grid = document.getElementById('calendarioGrid'); if (!grid) return;
     document.getElementById('mesActual').textContent = meses[mesActual] + ' ' + anioActual;
