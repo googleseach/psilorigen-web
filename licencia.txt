@@ -1,0 +1,37 @@
+
+---
+
+## ✅ Resumen de cambios aplicados
+
+| # | Corrección | Archivos afectados |
+|---|------------|-------------------|
+| 1 | Footer dentro de `.contenedor` (eliminado `</div>` sobrante) | Todos los HTML |
+| 2 | CSS limpio: sin duplicados de logos ni `@media` contradictorio | `styles.css` |
+| 3 | `#focus-overlay` duplicado eliminado | `styles.css` |
+| 4 | Metadatos SEO + OG + favicon + theme-color | Todos los HTML |
+| 5 | WhatsApp flotante añadido en `contacto.html` y `quienes-somos.html` | 2 HTML |
+| 6 | Accesibilidad: `aria-label`, `aria-expanded`, `role`, `aria-modal`, `alt` | Todos los HTML |
+| 7 | Wizard con reset completo (checkboxes, calendario, horarios, estado) | `script.js` |
+| 8 | Modal usa `iso-logo.png` | `reserva.html` |
+| 9 | `404.html` con preloader, logo flotante, footer y `noindex` | `404.html` |
+| 10 | Calendario externalizado a `js/config.js` | nuevo archivo + HTML |
+| 11 | `formulario.html` eliminado del flujo (recomendado borrar del repo) | — |
+| 12 | README unificado con estructura y configuración | `README.md` |
+| 13 | `rel="noopener"` en todos los `target="_blank"` | Todos los HTML |
+| 14 | Cache-busting actualizado a `?v=19` | Todos los HTML |
+| 15 | `* { box-sizing: border-box }` global (antes solo en algunos inputs) | `styles.css` |
+| 16 | Inputs de checkbox en `.opcion-card` con `position:absolute` en vez de `display:none` (mejor a11y) | `styles.css` |
+| 17 | `wizardState` centralizado y sincronizado con `resetWizard()` | `script.js` |
+| 18 | Validación del botón "Siguiente" del paso 1 con función `actualizarBotonNext()` | `script.js` |
+
+---
+
+### ⚠️ Acciones manuales que debes hacer tú
+
+1. **Borrar `formulario.html`** del repositorio (o moverlo a una carpeta `_archive/`).
+2. **Borrar `README.txt`** (el contenido está ahora en `README.md`).
+3. **Crear `img/favicon.png`** y **`img/og-image.jpg`** si no existen.
+4. **Verificar que existan** `img/iso-logo.png`, `img/letras-logo.png`, `img/foto_meditacion.jpg`.
+5. **Actualizar el Google Apps Script** para validar/sanitizar los datos y aplicar rate limiting.
+
+¿Quieres que ahora te prepare el **código del Google Apps Script** con validación y rate limiting? ¿O prefieres que revisemos algún otro punto? 🌿

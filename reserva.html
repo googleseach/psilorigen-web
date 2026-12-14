@@ -1,8 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Reserva | PsilOrigen</title><link rel="stylesheet" href="css/styles.css?v=18"></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reserva tu experiencia PsilOrigen. Formulario de intención paso a paso con selección de fecha y horario.">
+    <meta property="og:title" content="Reserva | PsilOrigen">
+    <meta property="og:description" content="Agenda tu experiencia. Un espacio para escucharte antes de comenzar.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.psilorigen.com/reserva.html">
+    <meta property="og:image" content="https://www.psilorigen.com/img/og-image.jpg">
+    <meta name="theme-color" content="#102C1D">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <title>Reserva | PsilOrigen</title>
+    <link rel="stylesheet" href="css/styles.css?v=19">
+</head>
 <body>
-<div id="focus-overlay"></div>
+    <div id="focus-overlay"></div>
     <div id="preloader">
         <img src="img/iso-logo.png" alt="Cargando PsilOrigen">
         <p>Respira profundo...</p>
@@ -10,76 +23,150 @@
     <div id="logo-flotante">
         <img src="img/iso-logo.png" alt="Isologo Flotante">
     </div>
-<a href="https://wa.me/18094579494" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
-<div class="contenedor">
-    <form id="reservaForm">
-        <input type="hidden" name="tipo" value="reserva">
-        <div class="cabecera"><div class="logo-container">
-                <img src="img/iso-logo.png" alt="Isologo PsilOrigen" class="logo-isotipo">
-                <img src="img/letras-logo.png" alt="Letras PsilOrigen" class="logo-imagen">
-            </div></div>
-        <div class="nav-container"><button type="button" class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></button><div class="nav" id="menuNav"><a href="index.html">Inicio</a><a href="quienes-somos.html">Nosotros</a><a href="experiencia.html">Experiencia</a><a href="inversion.html">Aporte</a><a href="reserva.html" class="activo">Reserva</a><a href="contacto.html">Contacto</a></div></div>
-        <div class="intro"><h2>FORMULARIO DE INTENCIÓN</h2><p>Un espacio para escucharte antes de comenzar.</p></div>
-        <div class="wizard-progress-container"><div class="wizard-progress-bar" id="progressBar"></div></div>
-        <div class="wizard-container">
-            <div class="wizard-step active" data-step="1">
-                <h3>Agenda tu experiencia</h3><p class="subtext">Selecciona el día y horario</p>
-                <div class="calendario">
-                    <div class="calendario-header"><button type="button" onclick="cambiarMes(-1)">◀</button><h3 id="mesActual"></h3><button type="button" onclick="cambiarMes(1)">▶</button></div>
-                    <div class="dias-semana"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
-                    <div class="dias-grid" id="calendarioGrid"></div>
+
+    <a href="https://wa.me/18094579494" target="_blank" rel="noopener" class="whatsapp-float">💬 WhatsApp</a>
+
+    <div class="contenedor">
+        <form id="reservaForm">
+            <input type="hidden" name="tipo" value="reserva">
+
+            <div class="cabecera">
+                <div class="logo-container">
+                    <img src="img/iso-logo.png" alt="Isologo PsilOrigen" class="logo-isotipo">
+                    <img src="img/letras-logo.png" alt="Letras PsilOrigen" class="logo-imagen">
                 </div>
-                <div class="horarios-disponibles" id="horariosDisponibles"><h4>Horario:</h4><button type="button" class="horario-btn" onclick="seleccionarHorario(this, '7:00 AM - 12:00 PM')">7:00 AM - 12:00 PM</button><button type="button" class="horario-btn" onclick="seleccionarHorario(this, '4:00 PM - 11:00 PM')">4:00 PM - 11:00 PM</button></div>
-                <input type="hidden" name="fecha_meditacion" id="fechaSeleccionada" required><input type="hidden" name="horario_meditacion" id="horarioSeleccionado" required>
-                <div class="wizard-buttons" style="justify-content: flex-end;"><button type="button" class="btn-wizard btn-wizard-next" disabled>Siguiente ➔</button></div>
             </div>
-            <div class="wizard-step" data-step="2">
-                <h3>¿Qué te motivó a participar?</h3>
-                <div class="opciones-wizard">
-                    <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="estres"> Estrés y ansiedad</label>
-                    <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="busqueda"> Búsqueda de sentido</label>
-                    <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="exploracion"> Exploración interior</label>
-                    <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="crecimiento"> Crecimiento personal</label>
+
+            <div class="nav-container">
+                <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav" id="menuNav">
+                    <a href="index.html">Inicio</a>
+                    <a href="quienes-somos.html">Nosotros</a>
+                    <a href="experiencia.html">Experiencia</a>
+                    <a href="inversion.html">Aporte</a>
+                    <a href="reserva.html" class="activo">Reserva</a>
+                    <a href="contacto.html">Contacto</a>
                 </div>
-                <div class="wizard-buttons"><button type="button" class="btn-wizard btn-wizard-prev">Atrás</button><button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button></div>
             </div>
-            <div class="wizard-step" data-step="3">
-                <h3>¿Qué estás buscando?</h3>
-                <div class="opciones-wizard">
-                    <label class="opcion-card"><input type="checkbox" name="buscando[]" value="calma"> Calma y claridad</label>
-                    <label class="opcion-card"><input type="checkbox" name="buscando[]" value="proposito"> Propósito de vida</label>
-                    <label class="opcion-card"><input type="checkbox" name="buscando[]" value="sanacion"> Sanación emocional</label>
-                    <label class="opcion-card"><input type="checkbox" name="buscando[]" value="conexion"> Conexión espiritual</label>
+
+            <div class="intro">
+                <h2>FORMULARIO DE INTENCIÓN</h2>
+                <p>Un espacio para escucharte antes de comenzar.</p>
+            </div>
+
+            <div class="wizard-progress-container">
+                <div class="wizard-progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="wizard-container">
+                <div class="wizard-step active" data-step="1">
+                    <h3>Agenda tu experiencia</h3>
+                    <p class="subtext">Selecciona el día y horario</p>
+                    <div class="calendario">
+                        <div class="calendario-header">
+                            <button type="button" onclick="cambiarMes(-1)" aria-label="Mes anterior">◀</button>
+                            <h3 id="mesActual"></h3>
+                            <button type="button" onclick="cambiarMes(1)" aria-label="Mes siguiente">▶</button>
+                        </div>
+                        <div class="dias-semana">
+                            <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+                        </div>
+                        <div class="dias-grid" id="calendarioGrid"></div>
+                    </div>
+                    <div class="horarios-disponibles" id="horariosDisponibles">
+                        <h4>Horario:</h4>
+                        <button type="button" class="horario-btn" onclick="seleccionarHorario(this, '7:00 AM - 12:00 PM')">7:00 AM - 12:00 PM</button>
+                        <button type="button" class="horario-btn" onclick="seleccionarHorario(this, '4:00 PM - 11:00 PM')">4:00 PM - 11:00 PM</button>
+                    </div>
+                    <input type="hidden" name="fecha_meditacion" id="fechaSeleccionada" required>
+                    <input type="hidden" name="horario_meditacion" id="horarioSeleccionado" required>
+                    <div class="wizard-buttons" style="justify-content: flex-end;">
+                        <button type="button" class="btn-wizard btn-wizard-next" disabled>Siguiente ➔</button>
+                    </div>
                 </div>
-                <div class="wizard-buttons"><button type="button" class="btn-wizard btn-wizard-prev">Atrás</button><button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button></div>
-            </div>
-            <div class="wizard-step" data-step="4">
-                <h3>¿Qué te gustaría explorar?</h3>
-                <div class="opciones-wizard">
-                    <label class="opcion-card"><input type="checkbox" name="explorar[]" value="miedos"> Mis miedos</label>
-                    <label class="opcion-card"><input type="checkbox" name="explorar[]" value="bloqueos"> Bloqueos emocionales</label>
-                    <label class="opcion-card"><input type="checkbox" name="explorar[]" value="relaciones"> Mis relaciones</label>
-                    <label class="opcion-card"><input type="checkbox" name="explorar[]" value="sombra"> Mi sombra</label>
+
+                <div class="wizard-step" data-step="2">
+                    <h3>¿Qué te motivó a participar?</h3>
+                    <div class="opciones-wizard">
+                        <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="estres"> Estrés y ansiedad</label>
+                        <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="busqueda"> Búsqueda de sentido</label>
+                        <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="exploracion"> Exploración interior</label>
+                        <label class="opcion-card"><input type="checkbox" name="motivacion[]" value="crecimiento"> Crecimiento personal</label>
+                    </div>
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn-wizard btn-wizard-prev">Atrás</button>
+                        <button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button>
+                    </div>
                 </div>
-                <div class="wizard-buttons"><button type="button" class="btn-wizard btn-wizard-prev">Atrás</button><button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button></div>
+
+                <div class="wizard-step" data-step="3">
+                    <h3>¿Qué estás buscando?</h3>
+                    <div class="opciones-wizard">
+                        <label class="opcion-card"><input type="checkbox" name="buscando[]" value="calma"> Calma y claridad</label>
+                        <label class="opcion-card"><input type="checkbox" name="buscando[]" value="proposito"> Propósito de vida</label>
+                        <label class="opcion-card"><input type="checkbox" name="buscando[]" value="sanacion"> Sanación emocional</label>
+                        <label class="opcion-card"><input type="checkbox" name="buscando[]" value="conexion"> Conexión espiritual</label>
+                    </div>
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn-wizard btn-wizard-prev">Atrás</button>
+                        <button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="4">
+                    <h3>¿Qué te gustaría explorar?</h3>
+                    <div class="opciones-wizard">
+                        <label class="opcion-card"><input type="checkbox" name="explorar[]" value="miedos"> Mis miedos</label>
+                        <label class="opcion-card"><input type="checkbox" name="explorar[]" value="bloqueos"> Bloqueos emocionales</label>
+                        <label class="opcion-card"><input type="checkbox" name="explorar[]" value="relaciones"> Mis relaciones</label>
+                        <label class="opcion-card"><input type="checkbox" name="explorar[]" value="sombra"> Mi sombra</label>
+                    </div>
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn-wizard btn-wizard-prev">Atrás</button>
+                        <button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="5">
+                    <h3>Mi intención</h3>
+                    <p class="subtext">“Mi intención para esta meditación es…”</p>
+                    <textarea name="intencion_final" id="intencion_final" class="wizard-input" placeholder="Escribe aquí..." required></textarea>
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn-wizard btn-wizard-prev">Atrás</button>
+                        <button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" data-step="6">
+                    <h3>Tus datos de contacto</h3>
+                    <label for="nombreReserva">Nombre: *</label>
+                    <input type="text" id="nombreReserva" name="nombre" required>
+                    <label for="whatsappReserva">WhatsApp: *</label>
+                    <input type="tel" id="whatsappReserva" name="whatsapp" required>
+                    <label for="tipoReserva">Tipo de Reserva *</label>
+                    <select id="tipoReserva" name="tipo_reserva" required>
+                        <option value="">Selecciona...</option>
+                        <option value="individual">Individual</option>
+                        <option value="duo">Dúo</option>
+                        <option value="ciclo">Ciclo</option>
+                        <option value="grupal">Grupal</option>
+                    </select>
+                    <label for="metodoAporte">Método de aporte *</label>
+                    <select id="metodoAporte" name="metodo_aporte" required>
+                        <option value="">Selecciona...</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="transferencia">Transferencia</option>
+                    </select>
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn-wizard btn-wizard-prev">Atrás</button>
+                        <button type="submit" class="boton-general" style="margin-top:0;">Enviar</button>
+                    </div>
+                </div>
             </div>
-            <div class="wizard-step" data-step="5">
-                <h3>Mi intención</h3><p class="subtext">“Mi intención para esta meditación es…”</p>
-                <textarea name="intencion_final" id="intencion_final" class="wizard-input" placeholder="Escribe aquí..." required></textarea>
-                <div class="wizard-buttons"><button type="button" class="btn-wizard btn-wizard-prev">Atrás</button><button type="button" class="btn-wizard btn-wizard-next">Siguiente ➔</button></div>
-            </div>
-            <div class="wizard-step" data-step="6">
-                <h3>Tus datos de contacto</h3>
-                <label for="nombreReserva">Nombre: *</label><input type="text" id="nombreReserva" name="nombre" required>
-                <label for="whatsappReserva">WhatsApp: *</label><input type="tel" id="whatsappReserva" name="whatsapp" required>
-                <label>Tipo de Reserva *</label><select name="tipo_reserva" required><option value="">Selecciona...</option><option value="individual">Individual</option><option value="duo">Dúo</option><option value="ciclo">Ciclo</option><option value="grupal">Grupal</option></select>
-                <label>Método de aporte *</label><select name="metodo_aporte" required><option value="">Selecciona...</option><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>
-                <div class="wizard-buttons"><button type="button" class="btn-wizard btn-wizard-prev">Atrás</button><button type="submit" class="boton-general" style="margin-top:0;">Enviar</button></div>
-            </div>
-        </div>
-    </form>
-</div>
-<div class="modal-overlay" id="successModal"><div class="modal-box"><img src="img/logo.png"><h3>✨ Gracias</h3><p>Tu intención ha sido recibida.</p><button class="modal-close-btn" onclick="closeModal()">Cerrar</button></div></div>
+        </form>
+
         <footer>
             <div class="safe-space-badge">🛡️ Espacio Seguro y Confidencial</div>
             <div class="footer-links">
@@ -90,18 +177,17 @@
             <p style="font-size: 12px; margin-top: 20px; opacity: 0.6;">© 2024 PsilOrigen. Todos los derechos reservados.</p>
         </footer>
     </div>
-<script src="js/script.js"></script>
-</body></html>
 
+    <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <img src="img/iso-logo.png" alt="PsilOrigen">
+            <h3 id="modalTitle">✨ Gracias</h3>
+            <p>Tu intención ha sido recibida.</p>
+            <button class="modal-close-btn" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
 
-
-
-
-
-
-
-
-
-
-
-
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
