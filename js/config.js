@@ -16,6 +16,7 @@ const PSILORIGEN_CONFIG = {
     mesInicial: 11,
     anioInicial: 2026,
 
+    // ⚠️ REEMPLAZA ESTA URL POR LA NUEVA DE TU IMPLEMENTACIÓN ACTUALIZADA
     scriptURL: 'https://script.google.com/macros/s/AKfycbwFldwkBpUDF8OIRhYnaHLWpXP6IfJ_Fn_hfMnlmunqlqRmNWytjQQQcGgWaUzjxcmG/exec',
 
     evento: {
@@ -25,7 +26,7 @@ const PSILORIGEN_CONFIG = {
         aporte: 2000,
         moneda: 'RD$',
         cuposTotales: 20,
-        cuposReservados: 0,
+        cuposReservados: 0, // Valor inicial; se actualiza dinámicamente desde el backend
         fechaISO: '2026-12-27'
     }
 };

@@ -12,7 +12,17 @@ const CONFIG = (typeof PSILORIGEN_CONFIG !== 'undefined')
         ],
         mesInicial: 11,
         anioInicial: 2026,
-        scriptURL: 'https://script.google.com/macros/s/AKfycbwFldwkBpUDF8OIRhYnaHLWpXP6IfJ_Fn_hfMnlmunqlqRmNWytjQQQcGgWaUzjxcmG/exec'
+        scriptURL: 'https://script.google.com/macros/s/AKfycbwFldwkBpUDF8OIRhYnaHLWpXP6IfJ_Fn_hfMnlmunqlqRmNWytjQQQcGgWaUzjxcmG/exec',
+        evento: {
+            nombre: 'Círculo de Gratitud',
+            fecha: 'Domingo, 27 de diciembre',
+            horario: '6:00 p.m. – 11:00 p.m.',
+            aporte: 2000,
+            moneda: 'RD$',
+            cuposTotales: 20,
+            cuposReservados: 0,
+            fechaISO: '2026-12-27'
+        }
     };
 
 // =========================================
@@ -71,8 +81,6 @@ if (reservaForm) {
             .then(function () {
                 const modal = document.getElementById('successModal');
                 if (modal) modal.classList.add('show');
-
-                // Reset completo del wizard
                 reservaForm.reset();
                 resetWizard();
                 submitBtn.textContent = originalText;
@@ -87,18 +95,15 @@ if (reservaForm) {
 }
 
 function resetWizard() {
-    // Reset steps
     document.querySelectorAll('.wizard-step').forEach(function (s) {
         s.classList.remove('active');
     });
     const firstStep = document.querySelector('.wizard-step[data-step="1"]');
     if (firstStep) firstStep.classList.add('active');
 
-    // Reset progress
     const progressBar = document.getElementById('progressBar');
     if (progressBar) progressBar.style.width = '0%';
 
-    // Reset selecciones visuales
     document.querySelectorAll('.opcion-card.selected').forEach(function (el) {
         el.classList.remove('selected');
     });
@@ -109,22 +114,18 @@ function resetWizard() {
         el.classList.remove('seleccionado');
     });
 
-    // Reset estado del calendario
     diaSeleccionado = null;
     const fechaInput = document.getElementById('fechaSeleccionada');
     const horarioInput = document.getElementById('horarioSeleccionado');
     if (fechaInput) fechaInput.value = '';
     if (horarioInput) horarioInput.value = '';
 
-    // Ocultar horarios
     const horariosBox = document.getElementById('horariosDisponibles');
     if (horariosBox) horariosBox.style.display = 'none';
 
-    // Deshabilitar botón siguiente del paso 1
     const btnNext = document.querySelector('.wizard-step[data-step="1"] .btn-wizard-next');
     if (btnNext) btnNext.disabled = true;
 
-    // Resetear currentStep global
     if (typeof wizardState !== 'undefined') wizardState.currentStep = 0;
 }
 
@@ -381,5 +382,105 @@ document.addEventListener('DOMContentLoaded', function () {
 // =========================================
 function closeModal() {
     const modal = document.getElementById('successModal');
+    if (modal) modal.classList.remove('show');
+}
+
+// =========================================
+// EVENTO: CÍRCULO DE GRATITUD (CON CUPOS REALES)
+// =========================================
+function actualizarCuposUI(disponibles, totales) {
+    const cuposDisponiblesEl = document.getElementById('cuposDisponibles');
+    const cuposTotalesEl = document.getElementById('cuposTotales');
+    const cuposBarraEl = document.getElementById('cuposBarra');
+
+    if (!cuposDisponiblesEl || !cuposTotalesEl || !cuposBarraEl) return;
+
+    const ocupados = Math.max(0, totales - disponibles);
+    const porcentajeOcupado = totales > 0 ? (ocupados / totales) * 100 : 0;
+
+    cuposDisponiblesEl.textContent = disponibles;
+    cuposTotalesEl.textContent = totales;
+    setTimeout(function () {
+        cuposBarraEl.style.width = porcentajeOcupado + '%';
+    }, 200);
+
+    const eventoForm = document.getElementById('eventoForm');
+    if (eventoForm && disponibles <= 0) {
+        const submitBtn = eventoForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Cupos agotados';
+        }
+        const cuposBox = document.getElementById('cuposBox');
+        if (cuposBox) {
+            cuposBox.innerHTML = '<p class="cupos-texto" style="color: var(--dorado); font-weight: bold;">✨ Cupos agotados. Escríbenos por WhatsApp para lista de espera.</p>';
+        }
+    }
+}
+
+function consultarCuposEvento() {
+    if (!CONFIG.evento) return;
+    const totalFallback = CONFIG.evento.cuposTotales;
+    const reservadosFallback = CONFIG.evento.cuposReservados || 0;
+
+    // Pintar primero con los valores de config para evitar parpadeo
+    actualizarCuposUI(Math.max(0, totalFallback - reservadosFallback), totalFallback);
+
+    // Consultar cupos reales al backend
+    fetch(CONFIG.scriptURL + '?accion=cupos_evento')
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+            if (res && res.result === 'success') {
+                actualizarCuposUI(res.cuposRestantes, res.cuposTotales);
+            }
+        })
+        .catch(function () {
+            // Silencioso: se mantiene el fallback
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const eventoForm = document.getElementById('eventoForm');
+    if (!eventoForm) return;
+
+    // Cargar cupos reales del evento
+    consultarCuposEvento();
+
+    eventoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const btn = eventoForm.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+
+        fetch(CONFIG.scriptURL, { method: 'POST', body: new FormData(eventoForm) })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res && res.result === 'error') {
+                    throw new Error(res.message || 'Error del servidor');
+                }
+                const modal = document.getElementById('successModalEvento');
+                if (modal) modal.classList.add('show');
+                eventoForm.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+
+                // Actualizar cupos con lo que devolvió el backend
+                if (res && typeof res.cuposRestantes === 'number') {
+                    actualizarCuposUI(res.cuposRestantes, CONFIG.evento.cuposTotales);
+                } else {
+                    consultarCuposEvento();
+                }
+            })
+            .catch(function () {
+                alert('¡Error al enviar! Por favor intenta de nuevo o escríbenos por WhatsApp.');
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+    });
+});
+
+function closeModalEvento() {
+    const modal = document.getElementById('successModalEvento');
     if (modal) modal.classList.remove('show');
 }
