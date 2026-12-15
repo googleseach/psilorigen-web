@@ -1,10 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 
 :root {
     /* Paleta de colores oficial del Brand Guide */
     --verde-bosque: #102C1D;
     --verde-natural: #526B36;
     --dorado: #BD8A32;
+    --dorado-oscuro: #8C631E;
     --marfil: #F5EBDD;
     --carbon: #17231B;
     --blanco-roto: #FDFBF7;
@@ -222,12 +223,12 @@ p {
 }
 
 .tarjeta-cta {
-    background-color: var(--verde-bosque);
-    border: 1px solid var(--verde-bosque);
+    background-color: var(--verde-bosque) !important;
+    border: 1px solid var(--verde-bosque) !important;
     border-radius: 50px;
     padding: 15px 20px;
     text-align: center;
-    text-decoration: none;
+    text-decoration: none !important;
     transition: all 0.3s;
     display: flex;
     align-items: center;
@@ -236,8 +237,8 @@ p {
 }
 
 .tarjeta-cta:hover {
-    background-color: var(--verde-natural);
-    border-color: var(--verde-natural);
+    background-color: var(--verde-natural) !important;
+    border-color: var(--verde-natural) !important;
     transform: translateY(-2px);
 }
 
@@ -246,11 +247,11 @@ p {
 .tarjeta-cta p {
     margin: 0;
     font-family: var(--font-sans);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--marfil) !important;
-    font-size: 12px;
+    color: #FFFFFF !important;
+    font-size: 13px;
 }
 
 /* TARJETAS DE CONTENIDO */
@@ -332,45 +333,68 @@ p {
 .paso-contenido p { margin: 0; font-size: 14px; }
 
 /* =========================================
-   BOTONES GLOBALES
+   BOTONES GLOBALES (ALTO CONTRASTE GARANTIZADO)
    ========================================= */
+.boton-cta {
+    width: 100%;
+    margin-top: 20px;
+}
+
 .boton-cta a,
+.boton-cta a:link,
+.boton-cta a:visited,
 .boton-general,
-.lead-btn {
-    background-color: var(--dorado);
-    color: var(--blanco-roto) !important;
-    border: 1px solid var(--dorado);
-    padding: 16px 30px;
+.boton-general:link,
+.boton-general:visited,
+.lead-btn,
+.lead-btn:link,
+.lead-btn:visited,
+.btn-evento,
+.btn-evento:link,
+.btn-evento:visited {
+    background-color: var(--dorado) !important;
+    color: #FFFFFF !important;
+    border: 2px solid var(--dorado) !important;
+    padding: 18px 28px;
     border-radius: 50px;
     font-family: var(--font-sans);
     font-size: 13px;
-    letter-spacing: 2px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    text-decoration: none;
+    text-decoration: none !important;
     display: block;
+    width: 100%;
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s;
-    margin-top: 20px;
-    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(189, 138, 50, 0.35);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .boton-cta a:hover,
 .boton-general:hover,
-.lead-btn:hover {
-    background-color: transparent;
-    color: var(--dorado) !important;
+.lead-btn:hover,
+.btn-evento:hover {
+    background-color: var(--verde-bosque) !important;
+    border-color: var(--verde-bosque) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(16, 44, 29, 0.35);
 }
 
-.plan-btn {
-    background-color: transparent;
-    color: var(--dorado) !important;
-    border: 1px solid var(--dorado);
-    padding: 10px 24px;
+.plan-btn,
+.plan-btn:link,
+.plan-btn:visited {
+    background-color: transparent !important;
+    color: var(--verde-bosque) !important;
+    border: 1.5px solid var(--dorado) !important;
+    padding: 12px 26px;
     border-radius: 50px;
-    text-decoration: none;
+    text-decoration: none !important;
     font-family: var(--font-sans);
     font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
     display: inline-block;
@@ -379,8 +403,8 @@ p {
 }
 
 .plan-btn:hover {
-    background-color: var(--dorado);
-    color: var(--marfil) !important;
+    background-color: var(--dorado) !important;
+    color: #FFFFFF !important;
 }
 
 /* =========================================
@@ -405,27 +429,31 @@ p {
 
 .chat-wa-box p {
     color: var(--marfil);
-    opacity: 0.8;
+    opacity: 0.85;
     font-size: 14px;
 }
 
-.btn-whatsapp-grande {
+.btn-whatsapp-grande,
+.btn-whatsapp-grande:link,
+.btn-whatsapp-grande:visited {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     background-color: #25D366 !important;
     color: #FFFFFF !important;
-    text-decoration: none;
-    padding: 15px 20px;
+    text-decoration: none !important;
+    padding: 16px 20px;
     border-radius: 50px;
     font-family: var(--font-sans);
     font-size: 13px;
+    font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all 0.3s;
     margin-top: 20px;
-    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
 }
 
 .btn-whatsapp-grande:hover {
@@ -439,8 +467,8 @@ p {
 label {
     display: block;
     font-family: var(--font-sans);
-    font-weight: 500;
-    margin-top: 25px;
+    font-weight: 600;
+    margin-top: 22px;
     margin-bottom: 8px;
     color: var(--verde-bosque);
     font-size: 12px;
@@ -456,11 +484,11 @@ select,
 input[type="date"] {
     width: 100%;
     padding: 15px;
-    border: 1px solid rgba(189, 138, 50, 0.4);
+    border: 1px solid rgba(189, 138, 50, 0.45);
     border-radius: 8px;
     background-color: var(--blanco-roto);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 15px;
     color: var(--carbon);
     transition: all 0.3s;
 }
@@ -470,7 +498,7 @@ textarea:focus,
 select:focus {
     border-color: var(--dorado);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(189, 138, 50, 0.1);
+    box-shadow: 0 0 0 3px rgba(189, 138, 50, 0.15);
 }
 
 /* =========================================
@@ -559,13 +587,14 @@ select:focus {
 
 .btn-wizard {
     background-color: var(--verde-bosque);
-    color: var(--marfil);
+    color: var(--marfil) !important;
     border: none;
     padding: 15px 25px;
     border-radius: 50px;
     font-family: var(--font-sans);
     text-transform: uppercase;
     font-size: 12px;
+    font-weight: 600;
     letter-spacing: 1px;
     cursor: pointer;
     transition: all 0.3s;
@@ -573,14 +602,14 @@ select:focus {
 }
 
 .btn-wizard:disabled {
-    opacity: 0.3;
+    opacity: 0.35;
     cursor: not-allowed;
 }
 
 .btn-wizard-prev {
     background-color: transparent;
-    color: var(--verde-bosque);
-    border: 1px solid var(--verde-bosque);
+    color: var(--verde-bosque) !important;
+    border: 1.5px solid var(--verde-bosque);
 }
 
 .wizard-input {
@@ -725,12 +754,13 @@ select:focus {
     margin: 5px;
     font-family: var(--font-sans);
     font-size: 12px;
+    font-weight: 500;
     transition: all 0.3s;
 }
 
 .horario-btn.seleccionado {
     background-color: var(--dorado);
-    color: var(--marfil);
+    color: #FFFFFF !important;
 }
 
 /* =========================================
@@ -784,12 +814,13 @@ select:focus {
 
 .modal-close-btn {
     background-color: var(--dorado);
-    color: var(--marfil);
+    color: #FFFFFF;
     border: none;
     border-radius: 50px;
     padding: 14px 30px;
     font-family: var(--font-sans);
     font-size: 12px;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
@@ -801,7 +832,9 @@ select:focus {
 /* =========================================
    WHATSAPP FLOTANTE
    ========================================= */
-.whatsapp-float {
+.whatsapp-float,
+.whatsapp-float:link,
+.whatsapp-float:visited {
     position: fixed;
     bottom: 20px;
     right: 20px;
@@ -813,15 +846,15 @@ select:focus {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: bold;
-    text-decoration: none;
-    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.45);
     display: flex;
     align-items: center;
     gap: 8px;
     z-index: 1000;
     transition: all 0.3s;
-    text-shadow: none !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
 }
 
 .whatsapp-float:hover {
@@ -830,14 +863,14 @@ select:focus {
 }
 
 /* =========================================
-   CORRECCIÓN DE ENLACES
+   CORRECCIÓN DE ENLACES GENERALES
    ========================================= */
 a, a:link, a:visited, a:active {
-    color: var(--dorado) !important;
-    text-decoration: none !important;
+    color: var(--dorado);
+    text-decoration: none;
 }
 
-a:hover { color: var(--verde-bosque) !important; }
+a:hover { color: var(--verde-bosque); }
 
 /* =========================================
    LOGO FLOTANTE AL HACER SCROLL
@@ -848,11 +881,11 @@ a:hover { color: var(--verde-bosque) !important; }
     left: 50%;
     transform: translateX(-50%);
     background-color: var(--marfil);
-    padding: 10px 15px;
+    padding: 6px 12px;
     border-radius: 50px;
-    box-shadow: 0 8px 25px rgba(16, 44, 29, 0.15);
-    border: 1px solid rgba(189, 138, 50, 0.3);
-    z-index: 9999;
+    box-shadow: 0 6px 20px rgba(16, 44, 29, 0.18);
+    border: 1px solid rgba(189, 138, 50, 0.35);
+    z-index: 900;
     transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
     opacity: 0;
     pointer-events: none;
@@ -862,13 +895,13 @@ a:hover { color: var(--verde-bosque) !important; }
 }
 
 #logo-flotante.visible {
-    top: 15px;
+    top: 8px;
     opacity: 1;
     pointer-events: auto;
 }
 
 #logo-flotante img {
-    height: 35px;
+    height: 28px;
     width: auto;
     display: block;
 }
@@ -1044,7 +1077,7 @@ footer {
     align-items: center;
     gap: 10px;
     background-color: var(--verde-bosque);
-    color: var(--dorado);
+    color: var(--dorado) !important;
     padding: 12px 24px;
     border-radius: 50px;
     font-family: var(--font-sans);
@@ -1067,13 +1100,14 @@ footer {
 }
 
 .footer-links a {
-    color: var(--dorado);
+    color: var(--verde-bosque) !important;
+    font-weight: 500;
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-.footer-links a:hover { color: var(--verde-bosque); }
+.footer-links a:hover { color: var(--dorado) !important; }
 
 /* =========================================
    EVENTO: CÍRCULO DE GRATITUD
@@ -1118,7 +1152,7 @@ footer {
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--dorado);
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 2px;
 }
 
@@ -1167,7 +1201,7 @@ footer {
     margin: 0;
     font-family: var(--font-sans);
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--verde-bosque);
     line-height: 1.3;
     text-align: center;
@@ -1214,38 +1248,16 @@ footer {
     transition: width 0.8s ease;
 }
 
-/* Botón especial para el evento */
-.btn-evento {
-    background-color: var(--dorado);
-    color: var(--blanco-roto) !important;
-    border: 1px solid var(--dorado);
-    padding: 18px 30px;
-    border-radius: 50px;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    display: block;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s;
-    margin-top: 20px;
-    font-weight: 500;
-}
-
-.btn-evento:hover {
-    background-color: var(--verde-bosque);
-    border-color: var(--verde-bosque);
-    color: var(--marfil) !important;
-}
-
 /* =========================================
    RESPONSIVE MÓVIL
    ========================================= */
 @media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
     .contenedor {
-        padding: 25px 15px;
+        padding: 25px 16px;
         border-radius: 0;
         box-shadow: none;
         border: none;
@@ -1273,11 +1285,13 @@ footer {
         padding: 15px 20px;
         font-size: 13px;
         border-bottom: none;
+        color: var(--verde-bosque) !important;
     }
 
     .nav a:hover,
     .nav a.activo {
-        background-color: rgba(189, 138, 50, 0.08);
+        background-color: rgba(189, 138, 50, 0.12);
+        color: var(--dorado) !important;
         border-bottom: none;
     }
 
@@ -1285,9 +1299,9 @@ footer {
     .wizard-buttons { flex-direction: column; }
 
     .whatsapp-float {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 15px;
+        bottom: 14px;
+        right: 14px;
+        padding: 11px 16px;
         font-size: 11px;
     }
 
@@ -1295,8 +1309,8 @@ footer {
     .logo-imagen { max-height: 50px; }
     .logo-container { gap: 12px; }
 
-    #logo-flotante { padding: 8px 12px; }
-    #logo-flotante img { height: 30px; }
+    #logo-flotante { padding: 5px 10px; }
+    #logo-flotante img { height: 24px; }
 
     .que-traer-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1323,5 +1337,13 @@ footer {
 
     .evento-info-item p {
         font-size: 15px;
+    }
+
+    .boton-cta a,
+    .boton-general,
+    .lead-btn,
+    .btn-evento {
+        padding: 16px 20px;
+        font-size: 12.5px;
     }
 }
