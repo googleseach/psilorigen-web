@@ -1,13 +1,12 @@
 // =========================================
-// PSILORIGEN - BACKEND AUTOMATIZADO (2 FLUJOS)
+// PSILORIGEN - BACKEND AUTOMATIZADO (2 FLUJOS + CORREO)
 // =========================================
 // Crea automáticamente pestañas y columnas según los datos recibidos.
-// Tipos soportados:
-//   - reserva / contacto  -> Pestaña "Citas_Meditacion" / "Contacto"
-//   - evento_circulo_gratitud -> Pestaña "Evento_Circulo_Gratitud"
+// Envía un correo de notificación a psilorigen@gmail.com por cada registro.
 // =========================================
 
 const SPREADSHEET_ID = ''; // Déjalo vacío si el script está vinculado a la hoja
+const CORREO_NOTIFICACION = 'psilorigen@gmail.com';
 
 const CONFIG_EVENTO = {
   nombre: 'Círculo de Gratitud - 27 Dic 2026',
@@ -101,13 +100,27 @@ function doPost(e) {
     // 3. Guardar fila
     sheet.appendRow(newRow);
 
-    // 4. Si es evento, calcular cupos restantes reales
+    // 4. Calcular cupos si es evento
     let cuposRestantes = null;
     if (nombreHoja === 'Evento_Circulo_Gratitud') {
       cuposRestantes = calcularCuposRestantes(sheet, headers);
     }
 
-    // 5. Responder al frontend
+    // 5. Enviar notificación por correo interna
+    try {
+      enviarNotificacionPorCorreo({
+        tipo: tipo,
+        nombreHoja: nombreHoja,
+        idRegistro: idRegistro,
+        fechaRegistro: fechaRegistro,
+        data: data,
+        cuposRestantes: cuposRestantes
+      });
+    } catch (mailError) {
+      console.error('Error enviando correo: ' + mailError.message);
+    }
+
+    // 6. Responder al frontend
     return ContentService
       .createTextOutput(JSON.stringify({
         result: 'success',
@@ -127,6 +140,110 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// =========================================
+// ENVÍO DE CORREO DE NOTIFICACIÓN INTERNA
+// =========================================
+function enviarNotificacionPorCorreo(info) {
+  const hoja = info.nombreHoja || '';
+  const d = info.data || {};
+
+  let asunto = '';
+  let titulo = '';
+  let color = '#102C1D';
+
+  if (hoja === 'Evento_Circulo_Gratitud') {
+    asunto = '🔥 Nueva reserva: Círculo de Gratitud';
+    titulo = 'Nueva reserva para el Círculo de Gratitud';
+    color = '#BD8A32';
+  } else if (hoja === 'Citas_Meditacion') {
+    asunto = '🌿 Nueva cita de meditación';
+    titulo = 'Nueva cita de meditación';
+  } else if (hoja === 'Contacto') {
+    asunto = '💬 Nuevo mensaje de contacto';
+    titulo = 'Nuevo mensaje de contacto';
+  } else {
+    asunto = '📩 Nuevo registro en PsilOrigen';
+    titulo = 'Nuevo registro';
+  }
+
+  let filas = '';
+  Object.keys(d).forEach(function (key) {
+    if (key === 'tipo' || !d[key]) return;
+    const etiqueta = formatearEtiqueta(key);
+    const valor = formatearValor(key, d[key]);
+    filas += `
+      <tr>
+        <td style="padding:10px 14px; border-bottom:1px solid #eee; font-family:Arial,sans-serif; font-size:12px; color:#666; text-transform:uppercase; letter-spacing:1px; width:38%; vertical-align:top;">${etiqueta}</td>
+        <td style="padding:10px 14px; border-bottom:1px solid #eee; font-family:Arial,sans-serif; font-size:15px; color:#17231B; vertical-align:top;">${valor}</td>
+      </tr>`;
+  });
+
+  const cuposHTML = (typeof info.cuposRestantes === 'number')
+    ? `<div style="margin-top:20px; padding:14px 18px; background:#F5EBDD; border-left:4px solid #BD8A32; border-radius:6px; font-family:Arial,sans-serif; font-size:14px; color:#102C1D;">
+         <strong>Cupos restantes del evento:</strong> ${info.cuposRestantes}
+       </div>`
+    : '';
+
+  const html = `
+  <div style="max-width:600px; margin:0 auto; background:#FDFBF7; border:1px solid #e6dccb; border-radius:12px; overflow:hidden;">
+    <div style="background:${color}; padding:24px 28px; text-align:center;">
+      <h1 style="margin:0; font-family:Georgia,serif; font-size:22px; color:#F5EBDD; font-weight:normal;">${titulo}</h1>
+      <p style="margin:6px 0 0 0; font-family:Arial,sans-serif; font-size:11px; color:#F5EBDD; letter-spacing:2px; text-transform:uppercase; opacity:0.85;">PsilOrigen · ${hoja}</p>
+    </div>
+    <div style="padding:22px 28px;">
+      <p style="font-family:Arial,sans-serif; font-size:13px; color:#666; margin:0 0 16px 0;">
+        Registro <strong>#${info.idRegistro}</strong> · ${info.fechaRegistro}
+      </p>
+      <table style="width:100%; border-collapse:collapse;">
+        ${filas}
+      </table>
+      ${cuposHTML}
+    </div>
+    <div style="padding:16px 28px; background:#F5EBDD; text-align:center; font-family:Arial,sans-serif; font-size:11px; color:#102C1D;">
+      Este mensaje fue generado automáticamente desde www.psilorigen.com
+    </div>
+  </div>`;
+
+  MailApp.sendEmail({
+    to: CORREO_NOTIFICACION,
+    subject: asunto,
+    htmlBody: html
+  });
+}
+
+// =========================================
+// HELPERS DE FORMATO
+// =========================================
+function formatearEtiqueta(key) {
+  const mapa = {
+    nombre: 'Nombre',
+    whatsapp: 'WhatsApp',
+    email: 'Correo electrónico',
+    mensaje: 'Mensaje',
+    cantidad: 'Cantidad de personas',
+    metodo_aporte: 'Método de aporte',
+    notas: 'Notas',
+    evento: 'Evento',
+    fecha_meditacion: 'Fecha de meditación',
+    horario_meditacion: 'Horario',
+    motivacion: 'Motivación',
+    buscando: 'Buscando',
+    explorar: 'Explorar',
+    intencion_final: 'Intención',
+    tipo_reserva: 'Tipo de reserva'
+  };
+  if (mapa[key]) return mapa[key];
+  return key.replace(/_/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+}
+
+function formatearValor(key, val) {
+  if (Array.isArray(val)) val = val.join(', ');
+  let s = String(val);
+  s = s.replace(/\n/g, '<br>');
+  s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&lt;br&gt;/g, '<br>');
+  return s;
 }
 
 // =========================================
@@ -200,7 +317,7 @@ function calcularCuposRestantes(sheet, headers) {
 }
 
 // =========================================
-// PRUEBAS MANUALES (Opcional)
+// PRUEBAS MANUALES
 // =========================================
 function testReserva() {
   doPost({
@@ -227,10 +344,17 @@ function testEvento() {
       evento: 'Círculo de Gratitud - 27 Dic 2026',
       nombre: 'Carlos Pérez',
       whatsapp: '+1 809 555 2222',
-      email: 'carlos@ejemplo.com',
       cantidad: '2',
       metodo_aporte: 'efectivo',
       notas: 'Vamos en pareja'
     }
+  });
+}
+
+function testCorreo() {
+  MailApp.sendEmail({
+    to: CORREO_NOTIFICACION,
+    subject: '✅ Prueba de correo PsilOrigen',
+    htmlBody: '<p>Si recibes este correo, el envío automático está funcionando correctamente.</p>'
   });
 }
