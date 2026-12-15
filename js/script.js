@@ -19,8 +19,6 @@ const CONFIG = (typeof PSILORIGEN_CONFIG !== 'undefined')
             horario: '6:00 p.m. – 11:00 p.m.',
             aporte: 2000,
             moneda: 'RD$',
-            cuposTotales: 20,
-            cuposReservados: 0,
             fechaISO: '2026-12-27'
         }
     };
@@ -386,65 +384,11 @@ function closeModal() {
 }
 
 // =========================================
-// EVENTO: CÍRCULO DE GRATITUD (CON CUPOS REALES)
+// EVENTO: CÍRCULO DE GRATITUD
 // =========================================
-function actualizarCuposUI(disponibles, totales) {
-    const cuposDisponiblesEl = document.getElementById('cuposDisponibles');
-    const cuposTotalesEl = document.getElementById('cuposTotales');
-    const cuposBarraEl = document.getElementById('cuposBarra');
-
-    if (!cuposDisponiblesEl || !cuposTotalesEl || !cuposBarraEl) return;
-
-    const ocupados = Math.max(0, totales - disponibles);
-    const porcentajeOcupado = totales > 0 ? (ocupados / totales) * 100 : 0;
-
-    cuposDisponiblesEl.textContent = disponibles;
-    cuposTotalesEl.textContent = totales;
-    setTimeout(function () {
-        cuposBarraEl.style.width = porcentajeOcupado + '%';
-    }, 200);
-
-    const eventoForm = document.getElementById('eventoForm');
-    if (eventoForm && disponibles <= 0) {
-        const submitBtn = eventoForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Cupos agotados';
-        }
-        const cuposBox = document.getElementById('cuposBox');
-        if (cuposBox) {
-            cuposBox.innerHTML = '<p class="cupos-texto" style="color: var(--dorado); font-weight: bold;">✨ Cupos agotados. Escríbenos por WhatsApp para lista de espera.</p>';
-        }
-    }
-}
-
-function consultarCuposEvento() {
-    if (!CONFIG.evento) return;
-    const totalFallback = CONFIG.evento.cuposTotales;
-    const reservadosFallback = CONFIG.evento.cuposReservados || 0;
-
-    // Pintar primero con los valores de config para evitar parpadeo
-    actualizarCuposUI(Math.max(0, totalFallback - reservadosFallback), totalFallback);
-
-    // Consultar cupos reales al backend
-    fetch(CONFIG.scriptURL + '?accion=cupos_evento')
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-            if (res && res.result === 'success') {
-                actualizarCuposUI(res.cuposRestantes, res.cuposTotales);
-            }
-        })
-        .catch(function () {
-            // Silencioso: se mantiene el fallback
-        });
-}
-
 document.addEventListener('DOMContentLoaded', function () {
     const eventoForm = document.getElementById('eventoForm');
     if (!eventoForm) return;
-
-    // Cargar cupos reales del evento
-    consultarCuposEvento();
 
     eventoForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -464,13 +408,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 eventoForm.reset();
                 btn.textContent = originalText;
                 btn.disabled = false;
-
-                // Actualizar cupos con lo que devolvió el backend
-                if (res && typeof res.cuposRestantes === 'number') {
-                    actualizarCuposUI(res.cuposRestantes, CONFIG.evento.cuposTotales);
-                } else {
-                    consultarCuposEvento();
-                }
             })
             .catch(function () {
                 alert('¡Error al enviar! Por favor intenta de nuevo o escríbenos por WhatsApp.');
